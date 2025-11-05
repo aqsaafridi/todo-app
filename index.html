@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firebase To-Do App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease-in-out;
+      cursor: pointer;
+    }
+    .completed-text {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+    .delete-btn {
+      color: #ef4444;
+      transition: color 0.2s;
+    }
+    .delete-btn:hover {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+  <div class="max-w-md mx-auto mt-10">
+    <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-8">
+      ✅ To-Do App
+    </h1>
+
+    <!-- Input -->
+    <div class="flex space-x-3 mb-8 p-4 bg-white rounded-2xl shadow-lg">
+      <input
+        type="text"
+        id="taskInput"
+        placeholder="Add a new task..."
+        class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <button
+        id="addTaskBtn"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-lg shadow-md"
+      >
+        Add
+      </button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList" class="space-y-3"></ul>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
